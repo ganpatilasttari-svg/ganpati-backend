@@ -1,0 +1,1859 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no">
+    <meta name="theme-color" content="#000000">
+    <meta name="apple-mobile-web-app-capable" content="yes">
+    <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
+    <title>TaruGuardians - Super Premium</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Orbitron:wght@400;500;600;700;800;900&family=Rajdhani:wght@300;400;500;600;700&family=Inter:wght@300;400;500;600;700;800;900&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css">
+    <script src="https://cdn.jsdelivr.net/npm/particles.js@2.0.0/particles.min.js"></script>
+    <style>
+        :root {
+            --primary: #00f0ff;
+            --secondary: #ff00ff;
+            --accent: #ffff00;
+            --success: #00ff88;
+            --error: #ff4444;
+            --gold: #ffd700;
+            --bg-dark: #000000;
+            --bg-card: rgba(10, 10, 26, 0.98);
+            --text: #ffffff;
+            --text-secondary: rgba(255, 255, 255, 0.8);
+            --text-muted: rgba(255, 255, 255, 0.5);
+            --gradient-1: linear-gradient(135deg, #00f0ff, #ff00ff);
+            --gradient-2: linear-gradient(135deg, #ff00ff, #ffff00);
+            --gradient-3: linear-gradient(135deg, #00ff88, #00f0ff);
+        }
+
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+            -webkit-tap-highlight-color: transparent;
+        }
+
+        html {
+            scroll-behavior: smooth;
+            scrollbar-width: thin;
+            scrollbar-color: var(--primary) var(--bg-dark);
+        }
+
+        ::-webkit-scrollbar {
+            width: 4px;
+        }
+        ::-webkit-scrollbar-track {
+            background: var(--bg-dark);
+        }
+        ::-webkit-scrollbar-thumb {
+            background: var(--primary);
+            border-radius: 4px;
+        }
+
+        body {
+            font-family: 'Inter', sans-serif;
+            background: var(--bg-dark);
+            color: var(--text);
+            line-height: 1.6;
+            overflow-x: hidden;
+            overscroll-behavior-y: contain;
+        }
+
+        /* Preloader */
+        .preloader {
+            position: fixed;
+            inset: 0;
+            background: var(--bg-dark);
+            z-index: 10000;
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            justify-content: center;
+            transition: opacity 0.8s ease, visibility 0.8s ease;
+        }
+        .preloader.hidden {
+            opacity: 0;
+            visibility: hidden;
+        }
+        .preloader-logo {
+            font-family: 'Orbitron', sans-serif;
+            font-size: 32px;
+            font-weight: 900;
+            background: var(--gradient-1);
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+            animation: logoPulse 1.5s ease-in-out infinite;
+            letter-spacing: 4px;
+        }
+        .preloader-ring {
+            width: 80px;
+            height: 80px;
+            border: 3px solid transparent;
+            border-top-color: var(--primary);
+            border-right-color: var(--secondary);
+            border-radius: 50%;
+            margin-top: 30px;
+            animation: spin 1s linear infinite;
+        }
+        @keyframes logoPulse {
+            0%, 100% { transform: scale(1); filter: brightness(1); }
+            50% { transform: scale(1.05); filter: brightness(1.2); }
+        }
+        @keyframes spin {
+            to { transform: rotate(360deg); }
+        }
+
+        /* Navbar */
+        .navbar {
+            position: fixed;
+            top: 0;
+            left: 0;
+            right: 0;
+            z-index: 1000;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            padding: 15px 20px;
+            background: rgba(0, 0, 0, 0.85);
+            backdrop-filter: blur(25px);
+            border-bottom: 1px solid rgba(0, 240, 255, 0.1);
+        }
+        .navbar::after {
+            content: '';
+            position: absolute;
+            bottom: 0;
+            left: 0;
+            right: 0;
+            height: 1px;
+            background: var(--gradient-1);
+            opacity: 0.3;
+        }
+
+        .nav-logo {
+            display: flex;
+            align-items: center;
+            gap: 8px;
+            text-decoration: none;
+        }
+        .nav-logo-icon {
+            width: 40px;
+            height: 40px;
+            background: var(--gradient-1);
+            border-radius: 12px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 20px;
+            animation: iconGlow 2s ease-in-out infinite;
+        }
+        @keyframes iconGlow {
+            0%, 100% { box-shadow: 0 0 15px rgba(0, 240, 255, 0.3); }
+            50% { box-shadow: 0 0 30px rgba(0, 240, 255, 0.6), 0 0 50px rgba(255, 0, 255, 0.3); }
+        }
+        .nav-logo-text {
+            font-family: 'Orbitron', sans-serif;
+            font-weight: 800;
+            font-size: 18px;
+            background: var(--gradient-1);
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+            letter-spacing: 2px;
+        }
+
+        .nav-actions {
+            display: flex;
+            align-items: center;
+            gap: 12px;
+        }
+
+        .nav-auth-btn {
+            background: var(--gradient-3);
+            color: #000;
+            padding: 10px 20px;
+            border-radius: 25px;
+            font-weight: 700;
+            font-size: 13px;
+            text-decoration: none;
+            display: flex;
+            align-items: center;
+            gap: 6px;
+            transition: all 0.3s ease;
+        }
+        .nav-auth-btn:active {
+            transform: scale(0.95);
+        }
+        .nav-auth-btn:hover {
+            box-shadow: 0 5px 25px rgba(0, 255, 136, 0.4);
+        }
+
+        .nav-user-area {
+            display: flex;
+            align-items: center;
+            gap: 10px;
+        }
+        .nav-avatar {
+            width: 38px;
+            height: 38px;
+            border-radius: 50%;
+            background: var(--gradient-1);
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-weight: 800;
+            font-size: 16px;
+            color: #000;
+            position: relative;
+            overflow: hidden;
+        }
+        .nav-avatar::before {
+            content: '';
+            position: absolute;
+            inset: -3px;
+            background: conic-gradient(var(--primary), var(--secondary), var(--accent), var(--primary));
+            animation: rotate 3s linear infinite;
+            z-index: -1;
+        }
+        @keyframes rotate {
+            to { transform: rotate(360deg); }
+        }
+        .nav-dash-btn {
+            background: rgba(0, 240, 255, 0.1);
+            border: 1px solid var(--primary);
+            color: var(--primary);
+            padding: 8px 16px;
+            border-radius: 20px;
+            font-weight: 600;
+            font-size: 12px;
+            text-decoration: none;
+            transition: all 0.3s ease;
+        }
+        .nav-dash-btn:active {
+            background: rgba(0, 240, 255, 0.2);
+        }
+
+        /* Hamburger */
+        .hamburger {
+            width: 36px;
+            height: 36px;
+            display: flex;
+            flex-direction: column;
+            justify-content: center;
+            align-items: center;
+            gap: 5px;
+            cursor: pointer;
+            padding: 8px;
+            border-radius: 8px;
+            background: rgba(255, 255, 255, 0.05);
+            border: 1px solid rgba(255, 255, 255, 0.1);
+            transition: all 0.3s ease;
+        }
+        .hamburger span {
+            display: block;
+            width: 20px;
+            height: 2px;
+            background: var(--primary);
+            border-radius: 2px;
+            transition: all 0.3s ease;
+        }
+        .hamburger.active span:nth-child(1) {
+            transform: rotate(45deg) translate(5px, 5px);
+        }
+        .hamburger.active span:nth-child(2) {
+            opacity: 0;
+        }
+        .hamburger.active span:nth-child(3) {
+            transform: rotate(-45deg) translate(5px, -5px);
+        }
+
+        /* Mobile Menu */
+        .mobile-menu {
+            position: fixed;
+            top: 0;
+            right: -100%;
+            width: 85%;
+            max-width: 320px;
+            height: 100vh;
+            background: linear-gradient(180deg, rgba(15, 15, 40, 0.98) 0%, rgba(5, 5, 20, 0.98) 100%);
+            backdrop-filter: blur(30px);
+            z-index: 2000;
+            padding: 30px 25px;
+            transition: right 0.4s cubic-bezier(0.77, 0, 0.175, 1);
+            overflow-y: auto;
+        }
+        .mobile-menu.active {
+            right: 0;
+        }
+        .mobile-menu-overlay {
+            position: fixed;
+            inset: 0;
+            background: rgba(0, 0, 0, 0.7);
+            z-index: 1999;
+            opacity: 0;
+            visibility: hidden;
+            transition: all 0.3s ease;
+            backdrop-filter: blur(5px);
+        }
+        .mobile-menu-overlay.active {
+            opacity: 1;
+            visibility: visible;
+        }
+
+        .menu-header {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            margin-bottom: 40px;
+            padding-bottom: 20px;
+            border-bottom: 1px solid rgba(0, 240, 255, 0.1);
+        }
+        .menu-title {
+            font-family: 'Orbitron', sans-serif;
+            font-size: 20px;
+            font-weight: 700;
+            background: var(--gradient-1);
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+        }
+        .menu-close {
+            width: 40px;
+            height: 40px;
+            border-radius: 50%;
+            background: rgba(255, 68, 68, 0.1);
+            border: 1px solid var(--error);
+            color: var(--error);
+            font-size: 18px;
+            cursor: pointer;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            transition: all 0.3s ease;
+        }
+        .menu-close:active {
+            transform: scale(0.9);
+            background: rgba(255, 68, 68, 0.2);
+        }
+
+        .menu-nav {
+            display: flex;
+            flex-direction: column;
+            gap: 8px;
+            margin-bottom: 30px;
+        }
+        .menu-item {
+            display: flex;
+            align-items: center;
+            gap: 15px;
+            padding: 16px 20px;
+            border-radius: 16px;
+            color: var(--text-secondary);
+            text-decoration: none;
+            font-weight: 500;
+            font-size: 15px;
+            transition: all 0.3s ease;
+            position: relative;
+            overflow: hidden;
+        }
+        .menu-item::before {
+            content: '';
+            position: absolute;
+            left: 0;
+            top: 50%;
+            transform: translateY(-50%);
+            width: 3px;
+            height: 0;
+            background: var(--gradient-1);
+            border-radius: 3px;
+            transition: height 0.3s ease;
+        }
+        .menu-item:hover, .menu-item:active {
+            background: rgba(0, 240, 255, 0.05);
+            color: var(--text);
+        }
+        .menu-item:hover::before, .menu-item:active::before {
+            height: 50%;
+        }
+        .menu-item-icon {
+            width: 42px;
+            height: 42px;
+            border-radius: 12px;
+            background: rgba(0, 240, 255, 0.1);
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 18px;
+        }
+        .menu-item:hover .menu-item-icon {
+            background: var(--gradient-1);
+        }
+        .menu-item:hover .menu-item-icon i {
+            color: #000;
+        }
+
+        .menu-divider {
+            height: 1px;
+            background: linear-gradient(90deg, transparent, rgba(0, 240, 255, 0.2), transparent);
+            margin: 20px 0;
+        }
+
+        .menu-auth-btn {
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            gap: 10px;
+            padding: 16px;
+            border-radius: 16px;
+            font-weight: 700;
+            font-size: 15px;
+            text-decoration: none;
+            transition: all 0.3s ease;
+            margin-bottom: 12px;
+        }
+        .menu-login {
+            background: var(--gradient-1);
+            color: #000;
+        }
+        .menu-login:active {
+            transform: scale(0.98);
+        }
+        .menu-dashboard {
+            background: rgba(0, 240, 255, 0.1);
+            border: 1px solid var(--primary);
+            color: var(--primary);
+        }
+        .menu-dashboard:active {
+            background: rgba(0, 240, 255, 0.2);
+        }
+
+        /* Particles Background */
+        #particles-js {
+            position: fixed;
+            inset: 0;
+            z-index: 0;
+            pointer-events: none;
+        }
+
+        /* Main Content */
+        .main-content {
+            position: relative;
+            z-index: 1;
+            padding-top: 70px;
+        }
+
+        /* Hero Section */
+        .hero {
+            min-height: 100vh;
+            display: flex;
+            flex-direction: column;
+            justify-content: center;
+            align-items: center;
+            padding: 40px 20px;
+            position: relative;
+            overflow: hidden;
+        }
+        .hero-bg-orbs {
+            position: absolute;
+            inset: 0;
+            overflow: hidden;
+            z-index: -1;
+        }
+        .hero-orb {
+            position: absolute;
+            border-radius: 50%;
+            filter: blur(100px);
+            opacity: 0.4;
+            animation: float 10s ease-in-out infinite;
+        }
+        .hero-orb-1 {
+            width: 400px;
+            height: 400px;
+            background: var(--primary);
+            top: -150px;
+            right: -150px;
+            animation-delay: 0s;
+        }
+        .hero-orb-2 {
+            width: 350px;
+            height: 350px;
+            background: var(--secondary);
+            bottom: -100px;
+            left: -100px;
+            animation-delay: 3s;
+        }
+        .hero-orb-3 {
+            width: 250px;
+            height: 250px;
+            background: var(--accent);
+            top: 50%;
+            left: 50%;
+            transform: translate(-50%, -50%);
+            animation-delay: 6s;
+        }
+        @keyframes float {
+            0%, 100% { transform: translate(0, 0) scale(1); }
+            25% { transform: translate(30px, -30px) scale(1.05); }
+            50% { transform: translate(-20px, 20px) scale(0.95); }
+            75% { transform: translate(20px, 30px) scale(1.02); }
+        }
+
+        .hero-content {
+            text-align: center;
+            max-width: 380px;
+        }
+        .hero-badge {
+            display: inline-flex;
+            align-items: center;
+            gap: 8px;
+            padding: 10px 20px;
+            background: rgba(0, 240, 255, 0.08);
+            border: 1px solid rgba(0, 240, 255, 0.3);
+            border-radius: 30px;
+            font-size: 11px;
+            font-weight: 700;
+            color: var(--primary);
+            text-transform: uppercase;
+            letter-spacing: 2px;
+            margin-bottom: 30px;
+            animation: fadeInUp 0.8s ease 0.2s backwards;
+        }
+        .hero-badge-icon {
+            font-size: 14px;
+            animation: spin 4s linear infinite;
+        }
+        @keyframes fadeInUp {
+            from { opacity: 0; transform: translateY(30px); }
+            to { opacity: 1; transform: translateY(0); }
+        }
+
+        .hero-title {
+            margin-bottom: 25px;
+        }
+        .hero-title-line {
+            display: block;
+            font-family: 'Orbitron', sans-serif;
+            font-weight: 900;
+            font-size: 52px;
+            letter-spacing: 6px;
+            line-height: 1.1;
+            animation: fadeInUp 0.8s ease backwards;
+        }
+        .hero-title-line:nth-child(1) {
+            color: var(--text);
+            animation-delay: 0.4s;
+        }
+        .hero-title-line:nth-child(2) {
+            background: linear-gradient(135deg, var(--primary), var(--secondary), var(--accent));
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+            background-size: 200% auto;
+            animation: fadeInUp 0.8s ease 0.6s backwards, gradientShift 4s linear infinite;
+        }
+        @keyframes gradientShift {
+            0% { background-position: 0% center; }
+            100% { background-position: 200% center; }
+        }
+
+        .hero-tagline {
+            font-size: 16px;
+            color: var(--text-secondary);
+            margin-bottom: 8px;
+            animation: fadeInUp 0.8s ease 0.8s backwards;
+        }
+        .hero-tagline-2 {
+            font-size: 14px;
+            color: var(--text-muted);
+            margin-bottom: 35px;
+            animation: fadeInUp 0.8s ease 1s backwards;
+        }
+
+        .hero-stats {
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            gap: 25px;
+            margin-bottom: 40px;
+            animation: fadeInUp 0.8s ease 1.2s backwards;
+        }
+        .hero-stat {
+            text-align: center;
+        }
+        .hero-stat-value {
+            font-family: 'Orbitron', sans-serif;
+            font-size: 28px;
+            font-weight: 800;
+            background: var(--gradient-1);
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+            display: block;
+        }
+        .hero-stat-label {
+            font-size: 10px;
+            color: var(--text-muted);
+            text-transform: uppercase;
+            letter-spacing: 1px;
+        }
+        .hero-stat-divider {
+            width: 1px;
+            height: 40px;
+            background: linear-gradient(180deg, transparent, var(--primary), transparent);
+        }
+
+        .hero-cta {
+            display: flex;
+            flex-direction: column;
+            gap: 12px;
+            animation: fadeInUp 0.8s ease 1.4s backwards;
+        }
+        .hero-cta-btn {
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            gap: 10px;
+            padding: 18px 30px;
+            border-radius: 30px;
+            font-weight: 700;
+            font-size: 14px;
+            text-decoration: none;
+            transition: all 0.3s ease;
+        }
+        .hero-cta-btn:active {
+            transform: scale(0.97);
+        }
+        .hero-cta-btn-primary {
+            background: var(--gradient-1);
+            color: #000;
+            box-shadow: 0 15px 40px rgba(0, 240, 255, 0.3);
+        }
+        .hero-cta-btn-primary:hover {
+            box-shadow: 0 20px 50px rgba(0, 240, 255, 0.5);
+        }
+        .hero-cta-btn-secondary {
+            background: transparent;
+            border: 2px solid var(--primary);
+            color: var(--primary);
+        }
+        .hero-cta-btn-secondary:hover {
+            background: rgba(0, 240, 255, 0.1);
+        }
+
+        .hero-scroll {
+            position: absolute;
+            bottom: 30px;
+            left: 50%;
+            transform: translateX(-50%);
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            gap: 8px;
+            color: var(--text-muted);
+            font-size: 10px;
+            text-transform: uppercase;
+            letter-spacing: 2px;
+            animation: bounce 2s ease infinite;
+        }
+        @keyframes bounce {
+            0%, 100% { transform: translateX(-50%) translateY(0); }
+            50% { transform: translateX(-50%) translateY(10px); }
+        }
+
+        /* Section Base */
+        .section {
+            padding: 70px 20px;
+            position: relative;
+        }
+        .section-header {
+            text-align: center;
+            margin-bottom: 40px;
+        }
+        .section-badge {
+            display: inline-flex;
+            align-items: center;
+            gap: 8px;
+            padding: 8px 18px;
+            background: rgba(0, 240, 255, 0.08);
+            border: 1px solid rgba(0, 240, 255, 0.2);
+            border-radius: 25px;
+            font-size: 11px;
+            font-weight: 700;
+            color: var(--primary);
+            text-transform: uppercase;
+            letter-spacing: 1px;
+            margin-bottom: 15px;
+        }
+        .section-title {
+            font-family: 'Orbitron', sans-serif;
+            font-size: 28px;
+            font-weight: 800;
+            margin-bottom: 8px;
+            background: linear-gradient(135deg, var(--text), var(--primary));
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+        }
+        .section-subtitle {
+            color: var(--text-muted);
+            font-size: 14px;
+        }
+
+        /* Instagram Section */
+        .instagram-section {
+            background: linear-gradient(180deg, var(--bg-dark) 0%, rgba(20, 10, 30, 1) 50%, var(--bg-dark) 100%);
+        }
+        .instagram-grid {
+            display: grid;
+            grid-template-columns: repeat(2, 1fr);
+            gap: 12px;
+            margin-bottom: 25px;
+        }
+        .instagram-card {
+            position: relative;
+            border-radius: 20px;
+            overflow: hidden;
+            background: var(--bg-card);
+            border: 1px solid rgba(255, 255, 255, 0.05);
+            transition: all 0.3s ease;
+        }
+        .instagram-card:active {
+            transform: scale(0.97);
+            border-color: rgba(225, 48, 108, 0.3);
+        }
+        .instagram-card-img {
+            width: 100%;
+            aspect-ratio: 1;
+            object-fit: cover;
+            transition: transform 0.5s ease;
+        }
+        .instagram-card:active .instagram-card-img {
+            transform: scale(1.1);
+        }
+        .instagram-card-overlay {
+            position: absolute;
+            inset: 0;
+            background: linear-gradient(180deg, transparent 40%, rgba(0,0,0,0.9) 100%);
+            display: flex;
+            flex-direction: column;
+            justify-content: flex-end;
+            padding: 15px;
+            opacity: 0;
+            transition: opacity 0.3s ease;
+        }
+        .instagram-card:active .instagram-card-overlay {
+            opacity: 1;
+        }
+        .instagram-card-title {
+            font-size: 13px;
+            font-weight: 600;
+            color: var(--text);
+        }
+        .instagram-card-type {
+            font-size: 10px;
+            color: var(--text-muted);
+            display: flex;
+            align-items: center;
+            gap: 5px;
+        }
+        .instagram-view-btn {
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            gap: 10px;
+            width: 100%;
+            padding: 16px;
+            background: linear-gradient(135deg, #E1306C, #F77737);
+            color: #fff;
+            border-radius: 30px;
+            font-weight: 700;
+            font-size: 14px;
+            text-decoration: none;
+            transition: all 0.3s ease;
+        }
+        .instagram-view-btn:active {
+            transform: scale(0.97);
+        }
+
+        /* Events Section */
+        .events-section {
+            background: var(--bg-dark);
+        }
+        .events-tabs {
+            display: flex;
+            gap: 10px;
+            margin-bottom: 25px;
+            overflow-x: auto;
+            padding-bottom: 5px;
+            scrollbar-width: none;
+        }
+        .events-tabs::-webkit-scrollbar {
+            display: none;
+        }
+        .events-tab {
+            padding: 10px 20px;
+            border-radius: 20px;
+            font-size: 12px;
+            font-weight: 600;
+            white-space: nowrap;
+            cursor: pointer;
+            transition: all 0.3s ease;
+            background: rgba(255, 255, 255, 0.05);
+            border: 1px solid rgba(255, 255, 255, 0.1);
+            color: var(--text-secondary);
+        }
+        .events-tab.active {
+            background: var(--gradient-1);
+            color: #000;
+            border-color: transparent;
+        }
+
+        .events-scroll {
+            display: flex;
+            gap: 15px;
+            overflow-x: auto;
+            padding: 5px 0;
+            scrollbar-width: none;
+            -webkit-overflow-scrolling: touch;
+        }
+        .events-scroll::-webkit-scrollbar {
+            display: none;
+        }
+        .event-card {
+            flex-shrink: 0;
+            width: 180px;
+            background: var(--bg-card);
+            border-radius: 20px;
+            overflow: hidden;
+            border: 1px solid rgba(255, 255, 255, 0.05);
+            transition: all 0.3s ease;
+        }
+        .event-card:active {
+            transform: scale(0.95);
+            border-color: var(--primary);
+        }
+        .event-card-img {
+            position: relative;
+            height: 100px;
+            overflow: hidden;
+        }
+        .event-card-img img {
+            width: 100%;
+            height: 100%;
+            object-fit: cover;
+        }
+        .event-card-status {
+            position: absolute;
+            top: 10px;
+            right: 10px;
+            padding: 5px 12px;
+            border-radius: 15px;
+            font-size: 9px;
+            font-weight: 700;
+            text-transform: uppercase;
+        }
+        .event-card-status.upcoming {
+            background: rgba(0, 240, 255, 0.2);
+            color: var(--primary);
+        }
+        .event-card-status.ongoing {
+            background: rgba(0, 255, 136, 0.2);
+            color: var(--success);
+            animation: pulse 1.5s ease infinite;
+        }
+        @keyframes pulse {
+            0%, 100% { opacity: 1; }
+            50% { opacity: 0.6; }
+        }
+        .event-card-status.completed {
+            background: rgba(255, 255, 255, 0.1);
+            color: var(--text-muted);
+        }
+        .event-card-content {
+            padding: 15px;
+        }
+        .event-card-title {
+            font-size: 13px;
+            font-weight: 600;
+            margin-bottom: 8px;
+            display: -webkit-box;
+            -webkit-line-clamp: 2;
+            -webkit-box-orient: vertical;
+            overflow: hidden;
+        }
+        .event-card-date {
+            font-size: 11px;
+            color: var(--text-muted);
+            display: flex;
+            align-items: center;
+            gap: 5px;
+        }
+
+        /* Roadmap Section */
+        .roadmap-section {
+            background: linear-gradient(180deg, var(--bg-dark) 0%, rgba(15, 5, 25, 1) 100%);
+        }
+        .roadmap-list {
+            display: flex;
+            flex-direction: column;
+            gap: 15px;
+        }
+        .roadmap-card {
+            display: flex;
+            align-items: center;
+            gap: 15px;
+            padding: 18px;
+            background: var(--bg-card);
+            border-radius: 20px;
+            border: 1px solid rgba(255, 255, 255, 0.05);
+            transition: all 0.3s ease;
+        }
+        .roadmap-card:active {
+            transform: translateX(8px);
+            border-color: var(--primary);
+        }
+        .roadmap-icon {
+            width: 55px;
+            height: 55px;
+            border-radius: 16px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 26px;
+            flex-shrink: 0;
+        }
+        .roadmap-content {
+            flex: 1;
+            min-width: 0;
+        }
+        .roadmap-title {
+            font-size: 14px;
+            font-weight: 600;
+            margin-bottom: 10px;
+        }
+        .roadmap-progress {
+            height: 6px;
+            background: rgba(255, 255, 255, 0.1);
+            border-radius: 3px;
+            overflow: hidden;
+            margin-bottom: 6px;
+        }
+        .roadmap-progress-fill {
+            height: 100%;
+            border-radius: 3px;
+            transition: width 1.5s ease;
+        }
+        .roadmap-progress-text {
+            font-size: 11px;
+            color: var(--text-muted);
+        }
+        .roadmap-arrow {
+            color: var(--text-muted);
+            font-size: 14px;
+        }
+
+        /* Team Section */
+        .team-section {
+            background: var(--bg-dark);
+        }
+        .team-grid {
+            display: grid;
+            grid-template-columns: repeat(2, 1fr);
+            gap: 15px;
+            margin-bottom: 30px;
+        }
+        .team-card {
+            background: var(--bg-card);
+            border-radius: 24px;
+            padding: 25px 20px;
+            text-align: center;
+            border: 1px solid rgba(255, 255, 255, 0.05);
+            transition: all 0.3s ease;
+        }
+        .team-card:active {
+            transform: scale(0.95);
+            border-color: var(--primary);
+        }
+        .team-avatar {
+            position: relative;
+            width: 75px;
+            height: 75px;
+            margin: 0 auto 18px;
+        }
+        .team-avatar-placeholder {
+            width: 100%;
+            height: 100%;
+            border-radius: 50%;
+            background: var(--gradient-1);
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-family: 'Orbitron', sans-serif;
+            font-size: 28px;
+            font-weight: 800;
+            color: #000;
+        }
+        .team-avatar-ring {
+            position: absolute;
+            inset: -5px;
+            border-radius: 50%;
+            background: conic-gradient(var(--primary), var(--secondary), var(--accent), var(--primary));
+            animation: rotate 4s linear infinite;
+            z-index: -1;
+        }
+        .team-name {
+            font-size: 14px;
+            font-weight: 700;
+            margin-bottom: 5px;
+        }
+        .team-role {
+            font-size: 10px;
+            color: var(--primary);
+            text-transform: uppercase;
+            letter-spacing: 1px;
+            margin-bottom: 15px;
+        }
+        .team-socials {
+            display: flex;
+            justify-content: center;
+            gap: 10px;
+        }
+        .team-social {
+            width: 38px;
+            height: 38px;
+            border-radius: 50%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 14px;
+            transition: all 0.3s ease;
+        }
+        .team-social:active {
+            transform: scale(0.9);
+        }
+        .team-social.linkedin {
+            background: rgba(0, 119, 181, 0.15);
+            color: #0077b5;
+        }
+        .team-social.github {
+            background: rgba(255, 255, 255, 0.1);
+            color: var(--text);
+        }
+
+        .team-join-btn {
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            gap: 10px;
+            width: 100%;
+            padding: 18px;
+            background: var(--gradient-1);
+            color: #000;
+            border-radius: 30px;
+            font-weight: 700;
+            font-size: 14px;
+            text-decoration: none;
+            transition: all 0.3s ease;
+        }
+        .team-join-btn:active {
+            transform: scale(0.97);
+        }
+
+        /* Alumni Section */
+        .alumni-section {
+            background: linear-gradient(180deg, var(--bg-dark) 0%, rgba(10, 15, 30, 1) 100%);
+        }
+        .alumni-slider {
+            display: flex;
+            gap: 15px;
+            overflow-x: auto;
+            padding: 5px 0;
+            scrollbar-width: none;
+        }
+        .alumni-slider::-webkit-scrollbar {
+            display: none;
+        }
+        .alumni-card {
+            flex-shrink: 0;
+            width: 200px;
+            background: var(--bg-card);
+            border-radius: 20px;
+            padding: 25px 20px;
+            text-align: center;
+            border: 1px solid rgba(255, 255, 255, 0.05);
+        }
+        .alumni-avatar {
+            width: 70px;
+            height: 70px;
+            border-radius: 50%;
+            background: var(--gradient-2);
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 24px;
+            font-weight: 700;
+            color: #000;
+            margin: 0 auto 15px;
+        }
+        .alumni-name {
+            font-size: 14px;
+            font-weight: 600;
+            margin-bottom: 3px;
+        }
+        .alumni-batch {
+            font-size: 11px;
+            color: var(--primary);
+            margin-bottom: 10px;
+        }
+        .alumni-company {
+            font-size: 11px;
+            color: var(--text-muted);
+        }
+
+        /* Footer */
+        .footer {
+            background: linear-gradient(180deg, var(--bg-dark) 0%, #030308 100%);
+            padding: 60px 20px 40px;
+        }
+        .footer-brand {
+            text-align: center;
+            margin-bottom: 40px;
+        }
+        .footer-logo {
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            gap: 12px;
+            margin-bottom: 20px;
+        }
+        .footer-logo-icon {
+            width: 50px;
+            height: 50px;
+            background: var(--gradient-1);
+            border-radius: 15px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 24px;
+        }
+        .footer-logo-text {
+            font-family: 'Orbitron', sans-serif;
+            font-size: 22px;
+            font-weight: 800;
+            background: var(--gradient-1);
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+        }
+        .footer-tagline {
+            font-size: 13px;
+            color: var(--text-secondary);
+            margin-bottom: 5px;
+        }
+        .footer-tagline-sub {
+            font-size: 11px;
+            color: var(--text-muted);
+            font-weight: 600;
+            letter-spacing: 3px;
+        }
+
+        .footer-links-grid {
+            display: grid;
+            grid-template-columns: repeat(2, 1fr);
+            gap: 30px;
+            margin-bottom: 40px;
+        }
+        .footer-links-col h4 {
+            font-family: 'Orbitron', sans-serif;
+            font-size: 13px;
+            font-weight: 700;
+            color: var(--primary);
+            margin-bottom: 15px;
+        }
+        .footer-links-col a {
+            display: block;
+            color: var(--text-secondary);
+            text-decoration: none;
+            font-size: 13px;
+            margin-bottom: 10px;
+            transition: color 0.3s ease;
+        }
+        .footer-links-col a:hover {
+            color: var(--primary);
+        }
+        .footer-links-col a i {
+            margin-right: 8px;
+            width: 16px;
+        }
+
+        .footer-social {
+            display: flex;
+            justify-content: center;
+            gap: 15px;
+            margin-bottom: 30px;
+        }
+        .footer-social-link {
+            width: 45px;
+            height: 45px;
+            border-radius: 50%;
+            background: rgba(255, 255, 255, 0.05);
+            border: 1px solid rgba(255, 255, 255, 0.1);
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            color: var(--text);
+            font-size: 18px;
+            transition: all 0.3s ease;
+        }
+        .footer-social-link:hover {
+            background: var(--gradient-1);
+            border-color: transparent;
+            color: #000;
+            transform: translateY(-3px);
+        }
+
+        .footer-bottom {
+            padding-top: 25px;
+            border-top: 1px solid rgba(255, 255, 255, 0.05);
+            text-align: center;
+        }
+        .footer-bottom p {
+            font-size: 12px;
+            color: var(--text-muted);
+            margin-bottom: 5px;
+        }
+        .footer-bottom p:last-child {
+            color: var(--primary);
+            font-weight: 600;
+        }
+
+        /* Animations on scroll */
+        .fade-in {
+            opacity: 0;
+            transform: translateY(30px);
+            transition: all 0.6s ease;
+        }
+        .fade-in.visible {
+            opacity: 1;
+            transform: translateY(0);
+        }
+
+        /* Loading state */
+        .loading {
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            justify-content: center;
+            padding: 40px;
+            color: var(--text-muted);
+        }
+        .loading i {
+            font-size: 32px;
+            color: var(--primary);
+            animation: spin 1s linear infinite;
+            margin-bottom: 15px;
+        }
+    </style>
+</head>
+<body>
+    <!-- Preloader -->
+    <div class="preloader" id="preloader">
+        <div class="preloader-logo">TARU</div>
+        <div class="preloader-ring"></div>
+    </div>
+
+    <!-- Particles Background -->
+    <div id="particles-js"></div>
+
+    <!-- Navbar -->
+    <nav class="navbar">
+        <a href="#" class="nav-logo">
+            <div class="nav-logo-icon">🌿</div>
+            <span class="nav-logo-text">TARU</span>
+        </a>
+        <div class="nav-actions">
+            <a href="auth.html" class="nav-auth-btn" id="navAuthBtn">
+                <i class="fas fa-user"></i>
+                <span>Login</span>
+            </a>
+            <div class="nav-user-area" id="navUserArea" style="display:none;">
+                <a href="dashboard.html" class="nav-dash-btn">Dashboard</a>
+                <div class="nav-avatar" id="navAvatar">U</div>
+            </div>
+            <div class="hamburger" id="hamburger">
+                <span></span>
+                <span></span>
+                <span></span>
+            </div>
+        </div>
+    </nav>
+
+    <!-- Mobile Menu Overlay -->
+    <div class="mobile-menu-overlay" id="menuOverlay"></div>
+
+    <!-- Mobile Menu -->
+    <div class="mobile-menu" id="mobileMenu">
+        <div class="menu-header">
+            <span class="menu-title">MENU</span>
+            <button class="menu-close" id="menuClose">✕</button>
+        </div>
+        <nav class="menu-nav">
+            <a href="#home" class="menu-item">
+                <div class="menu-item-icon"><i class="fas fa-home"></i></div>
+                <span>Home</span>
+            </a>
+            <a href="#instagram" class="menu-item">
+                <div class="menu-item-icon"><i class="fab fa-instagram"></i></div>
+                <span>Instagram</span>
+            </a>
+            <a href="#events" class="menu-item">
+                <div class="menu-item-icon"><i class="fas fa-calendar-star"></i></div>
+                <span>Events</span>
+            </a>
+            <a href="#roadmap" class="menu-item">
+                <div class="menu-item-icon"><i class="fas fa-map"></i></div>
+                <span>Roadmap</span>
+            </a>
+            <a href="#team" class="menu-item">
+                <div class="menu-item-icon"><i class="fas fa-users"></i></div>
+                <span>Team</span>
+            </a>
+            <a href="#alumni" class="menu-item">
+                <div class="menu-item-icon"><i class="fas fa-graduation-cap"></i></div>
+                <span>Alumni</span>
+            </a>
+        </nav>
+        <div class="menu-divider"></div>
+        <a href="auth.html" class="menu-auth-btn menu-login" id="menuLoginBtn">
+            <i class="fas fa-sign-in-alt"></i>
+            Login / Sign Up
+        </a>
+        <a href="dashboard.html" class="menu-auth-btn menu-dashboard" id="menuDashboardBtn" style="display:none;">
+            <i class="fas fa-user-circle"></i>
+            My Dashboard
+        </a>
+    </div>
+
+    <!-- Main Content -->
+    <main class="main-content">
+        <!-- Hero Section -->
+        <section class="hero" id="home">
+            <div class="hero-bg-orbs">
+                <div class="hero-orb hero-orb-1"></div>
+                <div class="hero-orb hero-orb-2"></div>
+                <div class="hero-orb hero-orb-3"></div>
+            </div>
+            <div class="hero-content">
+                <div class="hero-badge">
+                    <span class="hero-badge-icon">⚡</span>
+                    <span>TECH CLUB HIT HALDIA</span>
+                </div>
+                <h1 class="hero-title">
+                    <span class="hero-title-line">TARU</span>
+                    <span class="hero-title-line">GUARDIANS</span>
+                </h1>
+                <p class="hero-tagline">Where Code Meets Creativity</p>
+                <p class="hero-tagline-2">Beyond the Code, Beyond the Ordinary</p>
+                <div class="hero-stats">
+                    <div class="hero-stat">
+                        <span class="hero-stat-value">95%</span>
+                        <span class="hero-stat-label">Tech</span>
+                    </div>
+                    <div class="hero-stat-divider"></div>
+                    <div class="hero-stat">
+                        <span class="hero-stat-value">5%</span>
+                        <span class="hero-stat-label">Non-Tech</span>
+                    </div>
+                    <div class="hero-stat-divider"></div>
+                    <div class="hero-stat">
+                        <span class="hero-stat-value">∞</span>
+                        <span class="hero-stat-label">Growth</span>
+                    </div>
+                </div>
+                <div class="hero-cta">
+                    <a href="#events" class="hero-cta-btn hero-cta-btn-primary">
+                        <i class="fas fa-rocket"></i>
+                        Explore Events
+                    </a>
+                    <a href="#roadmap" class="hero-cta-btn hero-cta-btn-secondary">
+                        <i class="fas fa-compass"></i>
+                        View Roadmap
+                    </a>
+                </div>
+            </div>
+            <div class="hero-scroll">
+                <i class="fas fa-chevron-down"></i>
+                <span>Scroll</span>
+            </div>
+        </section>
+
+        <!-- Instagram Section -->
+        <section class="section instagram-section" id="instagram">
+            <div class="section-header">
+                <span class="section-badge">
+                    <i class="fab fa-instagram"></i>
+                    Our Instagram
+                </span>
+                <h2 class="section-title">Latest Posts</h2>
+                <p class="section-subtitle">Follow @_taruguardians_</p>
+            </div>
+            <div class="instagram-grid" id="instagramGrid">
+                <div class="instagram-card">
+                    <img class="instagram-card-img" src="Event 1.png" alt="Tech Workshop" loading="lazy">
+                    <div class="instagram-card-overlay">
+                        <span class="instagram-card-title">Tech Workshop 2024</span>
+                        <span class="instagram-card-type">📸 Post</span>
+                    </div>
+                </div>
+                <div class="instagram-card">
+                    <img class="instagram-card-img" src="Event 2.png" alt="Coding Bootcamp" loading="lazy">
+                    <div class="instagram-card-overlay">
+                        <span class="instagram-card-title">Coding Bootcamp</span>
+                        <span class="instagram-card-type">🎬 Reel</span>
+                    </div>
+                </div>
+                <div class="instagram-card">
+                    <img class="instagram-card-img" src="Event 3.png" alt="Project Showcase" loading="lazy">
+                    <div class="instagram-card-overlay">
+                        <span class="instagram-card-title">Project Showcase</span>
+                        <span class="instagram-card-type">📸 Post</span>
+                    </div>
+                </div>
+                <div class="instagram-card">
+                    <img class="instagram-card-img" src="Event 4.png" alt="Hackathon Winners" loading="lazy">
+                    <div class="instagram-card-overlay">
+                        <span class="instagram-card-title">Hackathon Winners</span>
+                        <span class="instagram-card-type">🎬 Reel</span>
+                    </div>
+                </div>
+            </div>
+            <a href="https://instagram.com/_taruguardians_" target="_blank" class="instagram-view-btn">
+                <i class="fab fa-instagram"></i>
+                Follow Us on Instagram
+                <i class="fas fa-arrow-right"></i>
+            </a>
+        </section>
+
+        <!-- Events Section -->
+        <section class="section events-section" id="events">
+            <div class="section-header">
+                <span class="section-badge">
+                    <i class="fas fa-calendar-star"></i>
+                    Events
+                </span>
+                <h2 class="section-title">Upcoming Events</h2>
+                <p class="section-subtitle">Don't miss out!</p>
+            </div>
+            <div class="events-tabs">
+                <button class="events-tab active" data-tab="upcoming">Upcoming</button>
+                <button class="events-tab" data-tab="ongoing">Ongoing</button>
+                <button class="events-tab" data-tab="completed">Completed</button>
+            </div>
+            <div class="events-scroll" id="eventsScroll">
+                <div class="event-card">
+                    <div class="event-card-img">
+                        <img src="Event 1.png" alt="AI Workshop" loading="lazy">
+                        <span class="event-card-status upcoming">Upcoming</span>
+                    </div>
+                    <div class="event-card-content">
+                        <h4 class="event-card-title">AI Workshop 2024</h4>
+                        <p class="event-card-date"><i class="fas fa-calendar"></i> Dec 15, 2024</p>
+                    </div>
+                </div>
+                <div class="event-card">
+                    <div class="event-card-img">
+                        <img src="Event 2.png" alt="Hackathon" loading="lazy">
+                        <span class="event-card-status upcoming">Upcoming</span>
+                    </div>
+                    <div class="event-card-content">
+                        <h4 class="event-card-title">Hackathon 2024</h4>
+                        <p class="event-card-date"><i class="fas fa-calendar"></i> Dec 20, 2024</p>
+                    </div>
+                </div>
+                <div class="event-card">
+                    <div class="event-card-img">
+                        <img src="Event 3.png" alt="Code Sprint" loading="lazy">
+                        <span class="event-card-status ongoing">Live</span>
+                    </div>
+                    <div class="event-card-content">
+                        <h4 class="event-card-title">Code Sprint</h4>
+                        <p class="event-card-date"><i class="fas fa-calendar"></i> Dec 10, 2024</p>
+                    </div>
+                </div>
+                <div class="event-card">
+                    <div class="event-card-img">
+                        <img src="Event 4.png" alt="Tech Fest" loading="lazy">
+                        <span class="event-card-status completed">Completed</span>
+                    </div>
+                    <div class="event-card-content">
+                        <h4 class="event-card-title">Tech Fest 2024</h4>
+                        <p class="event-card-date"><i class="fas fa-calendar"></i> Nov 25, 2024</p>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- Roadmap Section -->
+        <section class="section roadmap-section" id="roadmap">
+            <div class="section-header">
+                <span class="section-badge">
+                    <i class="fas fa-map"></i>
+                    Roadmaps
+                </span>
+                <h2 class="section-title">Your Tech Journey</h2>
+                <p class="section-subtitle">Follow our curated paths</p>
+            </div>
+            <div class="roadmap-list">
+                <div class="roadmap-card">
+                    <div class="roadmap-icon" style="background: rgba(0, 240, 255, 0.15);">🌐</div>
+                    <div class="roadmap-content">
+                        <h4 class="roadmap-title">Web Development</h4>
+                        <div class="roadmap-progress"><div class="roadmap-progress-fill" style="width: 0%; background: #00f0ff;" data-width="75%"></div></div>
+                        <span class="roadmap-progress-text">75% Complete</span>
+                    </div>
+                    <i class="fas fa-chevron-right roadmap-arrow"></i>
+                </div>
+                <div class="roadmap-card">
+                    <div class="roadmap-icon" style="background: rgba(255, 0, 255, 0.15);">📱</div>
+                    <div class="roadmap-content">
+                        <h4 class="roadmap-title">App Development</h4>
+                        <div class="roadmap-progress"><div class="roadmap-progress-fill" style="width: 0%; background: #ff00ff;" data-width="60%"></div></div>
+                        <span class="roadmap-progress-text">60% Complete</span>
+                    </div>
+                    <i class="fas fa-chevron-right roadmap-arrow"></i>
+                </div>
+                <div class="roadmap-card">
+                    <div class="roadmap-icon" style="background: rgba(255, 255, 0, 0.15);">📊</div>
+                    <div class="roadmap-content">
+                        <h4 class="roadmap-title">Data Science</h4>
+                        <div class="roadmap-progress"><div class="roadmap-progress-fill" style="width: 0%; background: #ffff00;" data-width="45%"></div></div>
+                        <span class="roadmap-progress-text">45% Complete</span>
+                    </div>
+                    <i class="fas fa-chevron-right roadmap-arrow"></i>
+                </div>
+                <div class="roadmap-card">
+                    <div class="roadmap-icon" style="background: rgba(0, 255, 136, 0.15);">🏆</div>
+                    <div class="roadmap-content">
+                        <h4 class="roadmap-title">Competitive Programming</h4>
+                        <div class="roadmap-progress"><div class="roadmap-progress-fill" style="width: 0%; background: #00ff88;" data-width="80%"></div></div>
+                        <span class="roadmap-progress-text">80% Complete</span>
+                    </div>
+                    <i class="fas fa-chevron-right roadmap-arrow"></i>
+                </div>
+                <div class="roadmap-card">
+                    <div class="roadmap-icon" style="background: rgba(255, 107, 107, 0.15);">🤖</div>
+                    <div class="roadmap-content">
+                        <h4 class="roadmap-title">Machine Learning</h4>
+                        <div class="roadmap-progress"><div class="roadmap-progress-fill" style="width: 0%; background: #ff6b6b;" data-width="50%"></div></div>
+                        <span class="roadmap-progress-text">50% Complete</span>
+                    </div>
+                    <i class="fas fa-chevron-right roadmap-arrow"></i>
+                </div>
+            </div>
+        </section>
+
+        <!-- Team Section -->
+        <section class="section team-section" id="team">
+            <div class="section-header">
+                <span class="section-badge">
+                    <i class="fas fa-users"></i>
+                    Team
+                </span>
+                <h2 class="section-title">Meet The Guardians</h2>
+                <p class="section-subtitle">The team behind the vision</p>
+            </div>
+            <div class="team-grid">
+                <div class="team-card">
+                    <div class="team-avatar">
+                        <div class="team-avatar-ring"></div>
+                        <div class="team-avatar-placeholder">A</div>
+                    </div>
+                    <h4 class="team-name">Aditya Kumar</h4>
+                    <p class="team-role">President</p>
+                    <div class="team-socials">
+                        <a href="#" class="team-social linkedin"><i class="fab fa-linkedin-in"></i></a>
+                        <a href="#" class="team-social github"><i class="fab fa-github"></i></a>
+                    </div>
+                </div>
+                <div class="team-card">
+                    <div class="team-avatar">
+                        <div class="team-avatar-ring"></div>
+                        <div class="team-avatar-placeholder">P</div>
+                    </div>
+                    <h4 class="team-name">Priya Sharma</h4>
+                    <p class="team-role">Vice President</p>
+                    <div class="team-socials">
+                        <a href="#" class="team-social linkedin"><i class="fab fa-linkedin-in"></i></a>
+                        <a href="#" class="team-social github"><i class="fab fa-github"></i></a>
+                    </div>
+                </div>
+                <div class="team-card">
+                    <div class="team-avatar">
+                        <div class="team-avatar-ring"></div>
+                        <div class="team-avatar-placeholder">R</div>
+                    </div>
+                    <h4 class="team-name">Rahul Verma</h4>
+                    <p class="team-role">Technical Head</p>
+                    <div class="team-socials">
+                        <a href="#" class="team-social linkedin"><i class="fab fa-linkedin-in"></i></a>
+                        <a href="#" class="team-social github"><i class="fab fa-github"></i></a>
+                    </div>
+                </div>
+                <div class="team-card">
+                    <div class="team-avatar">
+                        <div class="team-avatar-ring"></div>
+                        <div class="team-avatar-placeholder">S</div>
+                    </div>
+                    <h4 class="team-name">Sneha Patel</h4>
+                    <p class="team-role">Design Lead</p>
+                    <div class="team-socials">
+                        <a href="#" class="team-social linkedin"><i class="fab fa-linkedin-in"></i></a>
+                        <a href="#" class="team-social github"><i class="fab fa-github"></i></a>
+                    </div>
+                </div>
+            </div>
+            <a href="https://linkedin.com/company/taruguardians" target="_blank" class="team-join-btn">
+                <i class="fas fa-handshake"></i>
+                Join Our Team
+            </a>
+        </section>
+
+        <!-- Alumni Section -->
+        <section class="section alumni-section" id="alumni">
+            <div class="section-header">
+                <span class="section-badge">
+                    <i class="fas fa-graduation-cap"></i>
+                    Alumni
+                </span>
+                <h2 class="section-title">Our Achievers</h2>
+                <p class="section-subtitle">Where are they now?</p>
+            </div>
+            <div class="alumni-slider">
+                <div class="alumni-card">
+                    <div class="alumni-avatar">🎓</div>
+                    <h4 class="alumni-name">Rahul Singh</h4>
+                    <p class="alumni-batch">Batch 2023</p>
+                    <p class="alumni-company">Software Engineer @ Google</p>
+                </div>
+                <div class="alumni-card">
+                    <div class="alumni-avatar">🎓</div>
+                    <h4 class="alumni-name">Priya Das</h4>
+                    <p class="alumni-batch">Batch 2022</p>
+                    <p class="alumni-company">ML Engineer @ Amazon</p>
+                </div>
+                <div class="alumni-card">
+                    <div class="alumni-avatar">🎓</div>
+                    <h4 class="alumni-name">Amit Roy</h4>
+                    <p class="alumni-batch">Batch 2023</p>
+                    <p class="alumni-company">SDE @ Microsoft</p>
+                </div>
+                <div class="alumni-card">
+                    <div class="alumni-avatar">🎓</div>
+                    <h4 class="alumni-name">Sneha Gupta</h4>
+                    <p class="alumni-batch">Batch 2022</p>
+                    <p class="alumni-company">Product Manager @ Adobe</p>
+                </div>
+            </div>
+        </section>
+
+        <!-- Footer -->
+        <footer class="footer">
+            <div class="footer-brand">
+                <div class="footer-logo">
+                    <div class="footer-logo-icon">🌿</div>
+                    <span class="footer-logo-text">TARU GUARDIANS</span>
+                </div>
+                <p class="footer-tagline">Just as trees grow with deep roots,</p>
+                <p class="footer-tagline">we grow with deep tech.</p>
+                <p class="footer-tagline-sub">ROOTED IN NATURE, DRIVEN BY TECH</p>
+            </div>
+            <div class="footer-links-grid">
+                <div class="footer-links-col">
+                    <h4>Quick Links</h4>
+                    <a href="#home">Home</a>
+                    <a href="#events">Events</a>
+                    <a href="#roadmap">Roadmap</a>
+                    <a href="#team">Team</a>
+                </div>
+                <div class="footer-links-col">
+                    <h4>Connect</h4>
+                    <a href="https://instagram.com/_taruguardians_" target="_blank"><i class="fab fa-instagram"></i>Instagram</a>
+                    <a href="https://linkedin.com/company/taruguardians" target="_blank"><i class="fab fa-linkedin"></i>LinkedIn</a>
+                    <a href="https://github.com/taruguardians" target="_blank"><i class="fab fa-github"></i>GitHub</a>
+                    <a href="https://medium.com/@TARUGUARDIANS_HIT-HALDIA" target="_blank"><i class="fab fa-medium"></i>Blog</a>
+                </div>
+            </div>
+            <div class="footer-social">
+                <a href="https://instagram.com/_taruguardians_" class="footer-social-link" target="_blank"><i class="fab fa-instagram"></i></a>
+                <a href="https://linkedin.com/company/taruguardians" class="footer-social-link" target="_blank"><i class="fab fa-linkedin-in"></i></a>
+                <a href="https://github.com/taruguardians" class="footer-social-link" target="_blank"><i class="fab fa-github"></i></a>
+                <a href="https://youtube.com/@TaruGuardians" class="footer-social-link" target="_blank"><i class="fab fa-youtube"></i></a>
+            </div>
+            <div class="footer-bottom">
+                <p>&copy; 2024 TaruGuardians. All rights reserved.</p>
+                <p>Made with ❤️ by Tech Enthusiasts</p>
+            </div>
+        </footer>
+    </main>
+
+    <!-- Auth Script -->
+    <script src="frontend-auth.js"></script>
+    <script>
+        // Preloader
+        window.addEventListener('load', () => {
+            setTimeout(() => {
+                document.getElementById('preloader').classList.add('hidden');
+            }, 1500);
+        });
+
+        // Mobile Menu Toggle
+        const hamburger = document.getElementById('hamburger');
+        const mobileMenu = document.getElementById('mobileMenu');
+        const menuOverlay = document.getElementById('menuOverlay');
+        const menuClose = document.getElementById('menuClose');
+
+        function openMenu() {
+            hamburger.classList.add('active');
+            mobileMenu.classList.add('active');
+            menuOverlay.classList.add('active');
+            document.body.style.overflow = 'hidden';
+        }
+
+        function closeMenu() {
+            hamburger.classList.remove('active');
+            mobileMenu.classList.remove('active');
+            menuOverlay.classList.remove('active');
+            document.body.style.overflow = '';
+        }
+
+        hamburger.addEventListener('click', openMenu);
+        menuOverlay.addEventListener('click', closeMenu);
+        menuClose.addEventListener('click', closeMenu);
+
+        // Menu items close menu
+        document.querySelectorAll('.menu-item').forEach(item => {
+            item.addEventListener('click', closeMenu);
+        });
+
+        // Auth State
+        function updateAuthUI() {
+            const token = localStorage.getItem('taru_token');
+            const userData = localStorage.getItem('taru_user');
+            const navAuthBtn = document.getElementById('navAuthBtn');
+            const navUserArea = document.getElementById('navUserArea');
+            const menuLoginBtn = document.getElementById('menuLoginBtn');
+            const menuDashboardBtn = document.getElementById('menuDashboardBtn');
+
+            if (token && userData) {
+                try {
+                    const payload = JSON.parse(atob(token.split('.')[1]));
+                    if (payload.exp * 1000 > Date.now()) {
+                        const user = JSON.parse(userData);
+                        navAuthBtn.style.display = 'none';
+                        navUserArea.style.display = 'flex';
+                        document.getElementById('navAvatar').textContent = user.name ? user.name.charAt(0).toUpperCase() : 'U';
+                        menuLoginBtn.style.display = 'none';
+                        menuDashboardBtn.style.display = 'flex';
+                        return;
+                    }
+                } catch (e) {}
+            }
+            navAuthBtn.style.display = 'flex';
+            navUserArea.style.display = 'none';
+            menuLoginBtn.style.display = 'flex';
+            menuDashboardBtn.style.display = 'none';
+        }
+
+        updateAuthUI();
+
+        // Events Tab Switching
+        const eventTabs = document.querySelectorAll('.events-tab');
+        eventTabs.forEach(tab => {
+            tab.addEventListener('click', () => {
+                eventTabs.forEach(t => t.classList.remove('active'));
+                tab.classList.add('active');
+            });
+        });
+
+        // Scroll Animations
+        const observerOptions = {
+            threshold: 0.1,
+            rootMargin: '0px 0px -50px 0px'
+        };
+
+        const observer = new IntersectionObserver((entries) => {
+            entries.forEach(entry => {
+                if (entry.isIntersecting) {
+                    entry.target.classList.add('visible');
+                    
+                    // Animate roadmap progress bars
+                    if (entry.target.classList.contains('roadmap-section')) {
+                        document.querySelectorAll('.roadmap-progress-fill').forEach(fill => {
+                            const width = fill.dataset.width;
+                            setTimeout(() => {
+                                fill.style.width = width;
+                            }, 300);
+                        });
+                    }
+                }
+            });
+        }, observerOptions);
+
+        document.querySelectorAll('.section').forEach(section => {
+            section.classList.add('fade-in');
+            observer.observe(section);
+        });
+
+        // Particles
+        if (typeof particlesJS !== 'undefined') {
+            particlesJS('particles-js', {
+                particles: {
+                    number: { value: 30, density: { enable: true, value_area: 800 } },
+                    color: { value: '#00f0ff' },
+                    shape: { type: 'circle' },
+                    opacity: { value: 0.3, random: true },
+                    size: { value: 3, random: true },
+                    line_linked: {
+                        enable: true,
+                        distance: 150,
+                        color: '#00f0ff',
+                        opacity: 0.2,
+                        width: 1
+                    },
+                    move: {
+                        enable: true,
+                        speed: 2,
+                        direction: 'none',
+                        random: true,
+                        straight: false,
+                        out_mode: 'out'
+                    }
+                },
+                interactivity: {
+                    detect_on: 'canvas',
+                    events: {
+                        onhover: { enable: true, mode: 'grab' },
+                        onclick: { enable: true, mode: 'push' }
+                    },
+                    modes: {
+                        grab: { distance: 140, line_linked: { opacity: 0.5 } },
+                        push: { particles_nb: 4 }
+                    }
+                },
+                retina_detect: true
+            });
+        }
+
+        // Smooth scroll for anchor links
+        document.querySelectorAll('a[href^="#"]').forEach(anchor => {
+            anchor.addEventListener('click', function(e) {
+                e.preventDefault();
+                const target = document.querySelector(this.getAttribute('href'));
+                if (target) {
+                    target.scrollIntoView({
+                        behavior: 'smooth',
+                        block: 'start'
+                    });
+                }
+            });
+        });
+    </script>
+</body>
+</html>

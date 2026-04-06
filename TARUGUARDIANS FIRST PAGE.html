@@ -4323,9 +4323,6 @@
                 <a href="#team" class="custom-cursor">Team</a>
             </nav>
         </div>
-        <a href="https://medium.com/@TARUGUARDIANS_HIT-HALDIA/about" id="nonTechBtn" class="navbar-blog-btn custom-cursor">Our Blog</a>
-
-        <!-- Auth Buttons -->
         <a href="auth.html" class="navbar-blog-btn custom-cursor auth-login-btn" style="margin-left:12px;background:linear-gradient(90deg,#1a8a3f 0%,#0d9e5e 100%);">Login</a>
         <div class="auth-user-menu" style="display:none;align-items:center;gap:10px;margin-left:12px;">
             <img class="auth-user-avatar" src="" alt="" style="width:34px;height:34px;border-radius:50%;border:2px solid #3b82f6;object-fit:cover;">
@@ -5056,14 +5053,6 @@
                 (𝚁𝙾𝙾𝚃𝙴𝙳 𝙸𝙽 𝙽𝙰𝚃𝚄𝚁𝙴, 𝙳𝚁𝙸𝚅𝙴𝙽 𝙱𝚈 𝚃𝙴𝙲𝙷)
             </p>
         </div>
-        <div class="footer-section">
-
-
-            <a href="https://medium.com/@TARUGUARDIANS_HIT-HALDIA/about" class="footer-blog-btn">
-                𝓞𝓾𝓻 𝓑𝓵𝓸𝓰
-                <span class="arrow"></span>
-            </a>
-        </div>
         <div class="footer-section contact">
             <h3>𝓒𝓸𝓷𝓽𝓪𝓬𝓽</h3>
             <p>𝓣𝓪𝓻𝓾𝓖𝓾𝓪𝓻𝓭𝓲𝓪𝓷𝓼@𝓰𝓶𝓪𝓲𝓵.𝓬𝓸𝓶</p>
@@ -5429,8 +5418,10 @@
 
         navLinks.forEach(link => {
             link.addEventListener('click', (e) => {
+                const href = link.getAttribute('href');
+                if (!href || !href.startsWith('#')) return;
                 e.preventDefault();
-                const targetId = link.getAttribute('href').substring(1);
+                const targetId = href.substring(1);
                 if (targetId === 'tech-wheel') {
                     isNavigating = false;
                 } else {
@@ -5450,8 +5441,6 @@
                             isNavigating = false;
                         }, 1000);
                     }
-                } else {
-                    window.location.href = 'index.html#' + targetId;
                 }
             });
         });

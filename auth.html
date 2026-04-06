@@ -2065,18 +2065,15 @@
                     showNotification('Welcome back, ' + data.user.name + '!', 'success');
 
                     setTimeout(() => {
-                        if (data.user.role === 'admin') {
-                            window.location.href = 'admin.html';
-                        } else {
-                            window.location.href = 'dashboard.html';
-                        }
+                        window.location.href = window.innerWidth <= 768 ? 'responsive part mobile.html' : 'TARUGUARDIANS FIRST PAGE.html';
                     }, 1500);
                 } else {
                     showNotification(data.message || 'Login failed', 'error');
                     showError('loginEmail', 'loginEmailError', data.message || 'Invalid credentials');
                 }
             } catch (error) {
-                showNotification('Connection error. Please try again.', 'error');
+                console.error('Login error:', error);
+                showNotification('Cannot connect to server. Make sure backend is running on port 5000.', 'error');
             } finally {
                 btn.classList.remove('loading');
             }
@@ -2136,7 +2133,7 @@
                     showNotification('Account created! Welcome, ' + data.user.name + '!', 'success');
 
                     setTimeout(() => {
-                        window.location.href = 'dashboard.html';
+                        window.location.href = window.innerWidth <= 768 ? 'responsive part mobile.html' : 'TARUGUARDIANS FIRST PAGE.html';
                     }, 1500);
                 } else {
                     showNotification(data.message || 'Registration failed', 'error');
@@ -2145,7 +2142,8 @@
                     }
                 }
             } catch (error) {
-                showNotification('Connection error. Please try again.', 'error');
+                console.error('Signup error:', error);
+                showNotification('Cannot connect to server. Make sure backend is running on port 5000.', 'error');
             } finally {
                 btn.classList.remove('loading');
             }
@@ -2158,18 +2156,24 @@
         (async function loadGoogleClientId() {
             try {
                 const res = await fetch(API_BASE + '/config');
+                if (!res.ok) {
+                    throw new Error('Server returned ' + res.status);
+                }
                 const data = await res.json();
                 if (data.success && data.googleClientId) {
                     GOOGLE_CLIENT_ID = data.googleClientId;
+                } else {
+                    throw new Error('Invalid config response');
                 }
             } catch (e) {
                 console.error('Failed to load config:', e);
+                showNotification('Backend not connected. Make sure server is running on port 5000.', 'error');
             }
         })();
 
         function handleGoogleLogin() {
             if (!GOOGLE_CLIENT_ID) {
-                showNotification('Google Sign-In is not configured. Please try again later.', 'error');
+                showNotification('Backend not connected. Make sure server is running on port 5000.', 'error');
                 return;
             }
 
@@ -2217,11 +2221,7 @@
                     createSuccessBurst();
                     showNotification('Welcome, ' + data.user.name + '!', 'success');
                     setTimeout(() => {
-                        if (data.user.role === 'admin') {
-                            window.location.href = 'admin.html';
-                        } else {
-                            window.location.href = 'dashboard.html';
-                        }
+                        window.location.href = window.innerWidth <= 768 ? 'responsive part mobile.html' : 'TARUGUARDIANS FIRST PAGE.html';
                     }, 1500);
                 } else {
                     showNotification(data.message || 'Google Sign-In failed', 'error');
@@ -2256,11 +2256,7 @@
                     createSuccessBurst();
                     showNotification('Welcome, ' + data.user.name + '!', 'success');
                     setTimeout(() => {
-                        if (data.user.role === 'admin') {
-                            window.location.href = 'admin.html';
-                        } else {
-                            window.location.href = 'dashboard.html';
-                        }
+                        window.location.href = window.innerWidth <= 768 ? 'responsive part mobile.html' : 'TARUGUARDIANS FIRST PAGE.html';
                     }, 1500);
                 } else {
                     showNotification(data.message || 'Google Sign-In failed', 'error');
@@ -2319,12 +2315,7 @@
 
         // === Auto redirect if already logged in ===
         if (typeof TaruAuth !== 'undefined' && TaruAuth.isLoggedIn()) {
-            const user = TaruAuth.getUser();
-            if (user && user.role === 'admin') {
-                window.location.href = 'admin.html';
-            } else {
-                window.location.href = 'dashboard.html';
-            }
+            window.location.href = window.innerWidth <= 768 ? 'responsive part mobile.html' : 'TARUGUARDIANS FIRST PAGE.html';
         }
 
         // === Check URL params for tab ===

@@ -146,10 +146,29 @@ const TaruAuth = (function () {
         var userNames = document.querySelectorAll('.auth-user-name');
         var userAvatars = document.querySelectorAll('.auth-user-avatar');
 
+        console.log('updateNavbar called, isLoggedIn:', isLoggedIn());
+
         if (isLoggedIn()) {
             var user = getUser();
-            loginBtns.forEach(function(btn) { btn.style.display = 'none'; });
-            userMenus.forEach(function(menu) { menu.style.display = 'flex'; });
+            loginBtns.forEach(function(btn) { 
+                btn.style.display = 'none'; 
+            });
+            userMenus.forEach(function(menu) { 
+                if (menu.classList.contains('mobile-menu')) {
+                    menu.style.display = 'block';
+                    var links = menu.querySelectorAll('.auth-login-btn, .auth-user-menu');
+                    links.forEach(function(link) {
+                        if (link.classList.contains('auth-login-btn')) {
+                            link.style.display = 'none';
+                        }
+                        if (link.classList.contains('auth-user-menu')) {
+                            link.style.display = 'block';
+                        }
+                    });
+                } else {
+                    menu.style.display = 'flex';
+                }
+            });
             userNames.forEach(function(el) { el.textContent = user ? user.name : 'User'; });
             userAvatars.forEach(function(el) {
                 if (user && user.profilePicture) {
@@ -157,8 +176,25 @@ const TaruAuth = (function () {
                 }
             });
         } else {
-            loginBtns.forEach(function(btn) { btn.style.display = 'inline-flex'; });
-            userMenus.forEach(function(menu) { menu.style.display = 'none'; });
+            loginBtns.forEach(function(btn) { 
+                btn.style.display = 'inline-flex'; 
+            });
+            userMenus.forEach(function(menu) { 
+                if (menu.classList.contains('mobile-menu')) {
+                    menu.style.display = 'block';
+                    var links = menu.querySelectorAll('.auth-login-btn, .auth-user-menu');
+                    links.forEach(function(link) {
+                        if (link.classList.contains('auth-login-btn')) {
+                            link.style.display = 'block';
+                        }
+                        if (link.classList.contains('auth-user-menu')) {
+                            link.style.display = 'none';
+                        }
+                    });
+                } else {
+                    menu.style.display = 'none';
+                }
+            });
         }
     }
 
